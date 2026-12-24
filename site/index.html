@@ -115,7 +115,7 @@ SPDX-License-Identifier: MIT
           "name": "Can I check OpenAI Codex CLI rate limits from the desktop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. By default the widget reads the last rate-limit event from local Codex session files. You can also enable a live query through the installed Codex CLI to see the current five-hour and weekly limits immediately."
+            "text": "Yes. By default the widget reads the last rate-limit event from local Codex session files. You can also enable a live query through the installed Codex CLI to see the limits for your plan, including weekly-only quotas."
           }
         },
         {
@@ -396,7 +396,7 @@ footer a{color:var(--soft)}
               <thead><tr><th scope="col">Agent</th><th scope="col">Where the numbers come from</th><th scope="col">Windows</th></tr></thead>
               <tbody>
                 <tr><td>Claude Code</td><td>A local status-line collector, or the Anthropic usage API if you turn it on</td><td>Five-hour, weekly, Sonnet, Opus</td></tr>
-                <tr><td>OpenAI Codex CLI</td><td>Local session files, or a live query through the Codex CLI</td><td>Five-hour, weekly</td></tr>
+                <tr><td>OpenAI Codex CLI</td><td>Local session files, or a live query through the Codex CLI</td><td>Weekly, five-hour or both, depending on your plan</td></tr>
                 <tr><td>OpenCode</td><td>A small JSON file your provider setup writes</td><td>Whatever the provider reports</td></tr>
                 <tr><td>Ollama Cloud</td><td>The ollama.com balance API</td><td>Session and weekly, or included credit</td></tr>
               </tbody>
@@ -459,7 +459,7 @@ cd kde-agents-usage
         <div>
           <details><summary>How can I see my Claude Code usage limit on Linux?</summary><p>Install the Agents Usage widget on KDE Plasma 6 and connect its local status-line collector in <code>~/.claude/settings.json</code>. The widget then shows the remaining percentage of your Claude Code five-hour and weekly windows, plus Sonnet and Opus windows when available.</p></details>
           <details><summary>When does my Claude Code five-hour limit reset?</summary><p>Agents Usage shows a live countdown and the local reset day and time (24-hour clock) for every Claude Code quota window, so you know exactly when the five-hour and weekly limits reset.</p></details>
-          <details><summary>Can I check OpenAI Codex CLI rate limits from the desktop?</summary><p>Yes. By default the widget reads the last rate-limit event from local Codex session files. You can also enable a live query through the installed Codex CLI to see the current five-hour and weekly limits immediately.</p></details>
+          <details><summary>Can I check OpenAI Codex CLI rate limits from the desktop?</summary><p>Yes. By default the widget reads the last rate-limit event from local Codex session files. You can also enable a live query through the installed Codex CLI to see the limits for your plan, including weekly-only quotas.</p></details>
           <details><summary>Does Agents Usage send my data anywhere?</summary><p>No. The default configuration makes no network requests and the project has no telemetry or analytics. Optional API sources are off by default and only contact the official Anthropic or Ollama endpoints.</p></details>
           <details><summary>Does it work with OpenCode and Ollama Cloud?</summary><p>Yes. OpenCode quotas come from a small local provider export file, and Ollama Cloud usage comes from the ollama.com balance API with the API key stored in KWallet or another Secret Service provider.</p></details>
           <details><summary>Is Agents Usage free?</summary><p>Yes. Agents Usage is free and open-source software under the MIT License, available on GitHub.</p></details>

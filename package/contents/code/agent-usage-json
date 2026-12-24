@@ -180,6 +180,14 @@ def normalized_windows(payload: Any) -> list[dict[str, Any]]:
     ]
     result = []
     for key, label, value in candidates:
+        # Codex can put a weekly-only quota in the primary slot. Prefer the
+        # duration from the CLI or session event over the legacy slot order.
+        if key in ("5h", "7d") and isinstance(value, dict):
+            minutes = value.get("windowDurationMins", value.get("window_minutes"))
+            if minutes == 7 * 24 * 60:
+                key, label = "7d", "7 days"
+            elif minutes == 5 * 60:
+                key, label = "5h", "5 hours"
         item = make_window(key, label, value)
         if item:
             result.append(item)

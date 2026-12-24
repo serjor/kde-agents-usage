@@ -30,8 +30,8 @@ The vertical line on each five-hour or weekly bar shows how much quota would rem
 |---|---|---|
 | Claude Code | Local status-line collector | Five-hour, weekly, Sonnet, and Opus windows when available |
 | Claude Code | Optional Anthropic usage API | Five-hour, weekly, Sonnet, and Opus windows when available |
-| OpenAI Codex CLI | Recent local session events | Last observed five-hour and weekly windows |
-| OpenAI Codex CLI | Optional account query through the installed CLI | Current five-hour and weekly windows |
+| OpenAI Codex CLI | Recent local session events | Last observed weekly or five-hour windows |
+| OpenAI Codex CLI | Optional account query through the installed CLI | Current weekly or five-hour windows |
 | OpenCode | Optional local provider export | Windows from the selected provider |
 | Ollama Cloud | Optional ollama.com balance API | Session and weekly windows, or included credit |
 
