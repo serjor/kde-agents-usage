@@ -279,6 +279,33 @@ class HelperTests(unittest.TestCase):
             self.assertEqual(codex["plan"], "plus")
             self.assertEqual([12.0, 34.0], [item["used_percent"] for item in codex["windows"]])
 
+    def test_codex_weekly_only_primary_in_local_session(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            session = home / ".codex/sessions/session.jsonl"
+            session.parent.mkdir(parents=True)
+            session.write_text(json.dumps({"payload": {"rate_limits": {
+                "primary": {"used_percent": 30, "window_minutes": 10080,
+                            "resets_at": int(time.time()) + 3600},
+                "secondary": None,
+            }}}) + "\n", encoding="utf-8")
+            windows = run_helper(home, "codex")["providers"][0]["windows"]
+            self.assertEqual(["7d"], [item["key"] for item in windows])
+
+    def test_codex_account_windows_follow_duration(self):
+        helper = load_helper_module()
+        weekly = {"usedPercent": 30, "windowDurationMins": 10080}
+        short = {"usedPercent": 15, "windowDurationMins": 300}
+        for primary, secondary, expected in [
+            (weekly, None, [("7d", "7 days")]),
+            (short, weekly, [("5h", "5 hours"), ("7d", "7 days")]),
+            (short, None, [("5h", "5 hours")]),
+        ]:
+            with self.subTest(expected=expected):
+                result = helper.codex_from_snapshot(
+                    {"primary": primary, "secondary": secondary}, "Codex account")
+                self.assertEqual(expected, [(w["key"], w["label"]) for w in result["windows"]])
+
     def test_codex_live_query_replaces_stale_session_after_external_reset(self):
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)

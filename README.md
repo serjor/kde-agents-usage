@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 Agents Usage is an open-source KDE Plasma 6 widget for AI coding-agent quotas and reset times.
 
-The plasmoid monitors Claude Code, OpenAI Codex CLI, and OpenCode from your Linux desktop. It has no telemetry or analytics.
+The plasmoid monitors Claude Code, OpenAI Codex CLI, OpenCode, and Ollama Cloud from your Linux desktop. It has no telemetry or analytics.
 
 Website: [serjor.github.io/kde-agents-usage](https://serjor.github.io/kde-agents-usage/)
 
@@ -20,7 +20,9 @@ Website: [serjor.github.io/kde-agents-usage](https://serjor.github.io/kde-agents
 - Refresh automatically at a configurable interval.
 - Keep local quota data in private cache files.
 
-The panel view shows all available quota windows. Open the widget to see reset countdowns, plans, and data sources.
+The panel shows the window with the least quota left for each agent. Open the widget to see all windows, reset countdowns, plans, and data sources.
+
+The vertical line on each five-hour or weekly bar shows how much quota would remain at a steady pace. If the fill ends before the line, you are using quota faster than that pace. Hover over the bar for the target percentage. The line is hidden when the quota, window length or a valid upcoming reset is unavailable.
 
 ## Supported agents
 
@@ -28,8 +30,8 @@ The panel view shows all available quota windows. Open the widget to see reset c
 |---|---|---|
 | Claude Code | Local status-line collector | Five-hour, weekly, Sonnet, and Opus windows when available |
 | Claude Code | Optional Anthropic usage API | Five-hour, weekly, Sonnet, and Opus windows when available |
-| OpenAI Codex CLI | Recent local session events | Last observed five-hour and weekly windows |
-| OpenAI Codex CLI | Optional account query through the installed CLI | Current five-hour and weekly windows |
+| OpenAI Codex CLI | Recent local session events | Last observed weekly or five-hour windows |
+| OpenAI Codex CLI | Optional account query through the installed CLI | Current weekly or five-hour windows |
 | OpenCode | Optional local provider export | Windows from the selected provider |
 | Ollama Cloud | Optional ollama.com balance API | Session and weekly windows, or included credit |
 
