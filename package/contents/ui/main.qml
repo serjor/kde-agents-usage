@@ -461,27 +461,13 @@ PlasmoidItem {
                                         }
                                     }
 
-                                    Item {
-                                        implicitHeight: Kirigami.Units.smallSpacing
+                                    QuotaBar {
                                         Layout.fillWidth: true
-
-                                        Rectangle {
-                                            anchors.fill: parent
-                                            radius: height / 2
-                                            color: Kirigami.Theme.disabledTextColor
-                                            opacity: 0.22
-                                        }
-                                        Rectangle {
-                                            width: parent.width * (quotaWindow.availableValue === null
-                                                   ? 0 : quotaWindow.availableValue / 100)
-                                            height: parent.height
-                                            radius: height / 2
-                                            color: root.colorFor(quotaWindow.availableValue)
-
-                                            Behavior on width {
-                                                NumberAnimation { duration: Kirigami.Units.longDuration }
-                                            }
-                                        }
+                                        windowData: quotaWindow.modelData
+                                        remaining: quotaWindow.availableValue
+                                        fillColor: root.colorFor(quotaWindow.availableValue)
+                                        nowMs: root.nowMs
+                                        paceText: pace >= 0 ? i18n("Remaining at a steady pace: %1%", Math.round(pace * 100)) : ""
                                     }
 
                                     RowLayout {
